@@ -55,6 +55,9 @@
             raza: document.getElementById('raza') ? document.getElementById('raza').value : '',
             sexo: document.getElementById('sexo') ? document.getElementById('sexo').value : '',
             edad: document.getElementById('edad') ? document.getElementById('edad').value : '',
+            peso: document.getElementById('peso') ? document.getElementById('peso').value : '',
+            diagnostico: document.getElementById('diagnostico') ? document.getElementById('diagnostico').value : '',
+            propietario: document.getElementById('propietario') ? document.getElementById('propietario').value : '',
             medicamentos: txtMedicamentos ? [txtMedicamentos.value] : [], 
             recomendaciones: txtRecomendaciones ? [txtRecomendaciones.value] : []
         };
@@ -116,6 +119,9 @@
         if(document.getElementById('raza')) document.getElementById('raza').value = data.raza || '';
         if(document.getElementById('sexo')) document.getElementById('sexo').value = data.sexo || '';
         if(document.getElementById('edad')) document.getElementById('edad').value = data.edad || '';
+        if(document.getElementById('peso')) document.getElementById('peso').value = data.peso || '';
+        if(document.getElementById('diagnostico')) document.getElementById('diagnostico').value = data.diagnostico || '';
+        if(document.getElementById('propietario')) document.getElementById('propietario').value = data.propietario || '';
 
         if(txtMedicamentos) {
             txtMedicamentos.value = (data.medicamentos && data.medicamentos.length > 0) ? data.medicamentos[0] : '';

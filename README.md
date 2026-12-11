@@ -8,6 +8,7 @@ Aplicación web estática para la clínica veterinaria Sussy's Vet. Incluye acce
 - Recuperación de contraseña por correo y formulario para establecer la nueva contraseña. Los correos y enlaces dependen de la configuración de Auth y SMTP en Supabase.
 - Panel de administrador con CRUD básico de veterinarios: usuario, nombre, empresa, correo y contraseña temporal opcional. Si no se suministra contraseña, Supabase envía una invitación para que la persona defina su clave.
 - Panel de veterinario con acceso al generador y CRUD de propietarios y sus mascotas.
+- Fórmulas médicas con campos para peso, diagnóstico y propietario, guardados en Supabase y mostrados en el PDF.
 - Vista de propietario con CRUD básico de sus mascotas, preparada para cuentas enlazadas a un propietario.
 - Las fórmulas quedan asociadas al veterinario que las creó. Las tablas están protegidas con Row Level Security (RLS).
 
@@ -40,7 +41,8 @@ pagina-web-sussys/
 │   ├── functions/
 │   │   └── manage-veterinarian/index.ts
 │   └── migrations/
-│       └── 001_roles_and_clinic.sql
+│       ├── 001_roles_and_clinic.sql
+│       └── 002_formula_header_fields.sql
 └── views/
     ├── admin.html
     ├── formula_medica.html
@@ -62,17 +64,19 @@ pagina-web-sussys/
 | `js/admin.js` | Interfaz CRUD de veterinarios vía Edge Function. |
 | `js/veterinarian.js` | CRUD de propietarios y mascotas del veterinario autenticado. |
 | `js/owner.js` | CRUD de mascotas de propietario autenticado. |
-| `js/formula.js` | Fórmulas y asociación de creador. |
+| `js/formula.js` | Fórmulas, datos del encabezado y asociación de creador. |
 | `supabase/migrations/001_roles_and_clinic.sql` | Perfiles, roles, tablas, relaciones, políticas RLS y bootstrap inicial. |
+| `supabase/migrations/002_formula_header_fields.sql` | Agrega peso, diagnóstico y propietario a las fórmulas médicas. |
 | `supabase/functions/manage-veterinarian/index.ts` | Operaciones administrativas de Auth para alta, edición y eliminación de veterinarios. |
 
 ## Configuración de Supabase
 
 1. Crea el primer usuario administrador en **Supabase → Authentication → Users**.
 2. Abre `supabase/migrations/001_roles_and_clinic.sql`, cambia `admin@tudominio.com` por el correo del usuario administrador y ejecuta el script en **SQL Editor**. El script asigna el rol de administrador a ese usuario.
-3. En `js/supabase-client.js`, confirma la URL del proyecto y la clave pública `anon`/publishable. La clave pública puede estar en frontend; nunca coloques `service_role` ahí.
-4. Despliega la función `manage-veterinarian` con Supabase CLI. Supabase inyecta las variables `SUPABASE_URL`, `SUPABASE_ANON_KEY` y `SUPABASE_SERVICE_ROLE_KEY` al runtime de Edge Functions; no las agregues al frontend ni al repositorio. La clave `service_role` debe permanecer solo en servidor.
-5. En **Authentication → URL Configuration**, configura la URL pública de GitHub Pages como **Site URL** y agrégala a **Redirect URLs**, junto con su ruta `/views/reset-password.html`. Configura SMTP y las plantillas de correo para que se entreguen los enlaces de recuperación e invitación.
+3. Ejecuta `supabase/migrations/002_formula_header_fields.sql` en **SQL Editor** para agregar las columnas de peso, diagnóstico y propietario a la tabla de fórmulas.
+4. En `js/supabase-client.js`, confirma la URL del proyecto y la clave pública `anon`/publishable. La clave pública puede estar en frontend; nunca coloques `service_role` ahí.
+5. Despliega la función `manage-veterinarian` con Supabase CLI. Supabase inyecta las variables `SUPABASE_URL`, `SUPABASE_ANON_KEY` y `SUPABASE_SERVICE_ROLE_KEY` al runtime de Edge Functions; no las agregues al frontend ni al repositorio. La clave `service_role` debe permanecer solo en servidor.
+6. En **Authentication → URL Configuration**, configura la URL pública de GitHub Pages como **Site URL** y agrégala a **Redirect URLs**, junto con su ruta `/views/reset-password.html`. Configura SMTP y las plantillas de correo para que se entreguen los enlaces de recuperación e invitación.
 
 ## Publicación en GitHub Pages
 
